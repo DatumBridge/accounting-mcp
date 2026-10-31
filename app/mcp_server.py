@@ -10,7 +10,7 @@ from starlette.responses import JSONResponse
 from starlette.routing import Mount, Route
 
 from app.tools import register_all
-from app.capability_bind import bind_declared_capabilities
+from app.capability_bind import bind_declared_capabilities, build_register_manifest
 
 logger = logging.getLogger(__name__)
 
@@ -42,9 +42,18 @@ async def health(request):
     return JSONResponse({"status": "ok", "service": "accounting-mcp"})
 
 
+async def register(request):
+    return JSONResponse(
+        build_register_manifest(
+            mcp, server_id="accounting", name="Accounting MCP", version="1.0.0"
+        )
+    )
+
+
 http_app = Starlette(
     routes=[
         Route("/health", health),
+        Route("/register", register),
         Mount("/", _base_app),
     ],
     lifespan=getattr(_base_app, "lifespan", None),

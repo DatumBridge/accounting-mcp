@@ -21,7 +21,8 @@ pytest -q
 uvicorn app.mcp_server:http_app --host 0.0.0.0 --port 8000
 ```
 
-Health: `GET /health` → `{"status":"ok","service":"accounting-mcp"}`.
+Health: `GET /health` → `{"status":"ok","service":"accounting-mcp"}`.  
+Remote gateway: `GET /register` → install card (`server_id`, `tools[]`).
 
 ## Env
 
