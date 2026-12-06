@@ -1,6 +1,6 @@
 # Accounting MCP — Nhật ký chung → T-accounts (ADR-0103 companion)
 
-fastmcp>=2.0.0,<3
+fastmcp>=3.2.0,<4
 uvicorn[standard]>=0.24.0
 requests>=2.28.0
 pydantic>=2.5.0
